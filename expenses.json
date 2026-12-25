@@ -7,5 +7,6 @@
   {"id": "e6-coke", "kind": "expense", "what": "Coke", "amount": 40, "paidBy": "Rishab", "split": ["Rishab", "Ansh", "Akshat"], "date": "2026-12-24", "created": 1798000006000},
   {"id": "e7-dinner", "kind": "expense", "what": "Dinner", "amount": 1100, "paidBy": "Rishab", "split": ["Rishab", "Ansh", "Akshat"], "date": "2026-12-24", "created": 1798000007000},
   {"id": "e8-alcohol", "kind": "expense", "what": "Alcohol", "amount": 930, "paidBy": "Akshat", "split": ["Rishab", "Ansh", "Akshat"], "date": "2026-12-25", "created": 1798173000000},
-  {"id": "e9-hotel", "kind": "expense", "what": "Hotel", "amount": 1180, "paidBy": "Ansh", "split": ["Rishab", "Ansh", "Akshat"], "date": "2026-12-25", "created": 1798179900000}
+  {"id": "e9-hotel", "kind": "expense", "what": "Hotel", "amount": 1180, "paidBy": "Ansh", "split": ["Rishab", "Ansh", "Akshat"], "date": "2026-12-25", "created": 1798179900000},
+  {"id": "e10-petrol", "kind": "expense", "what": "Petrol", "amount": 1070, "paidBy": "Ansh", "split": ["Rishab", "Ansh"], "date": "2026-12-25", "created": 1798188120000}
 ]
