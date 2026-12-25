@@ -73,13 +73,13 @@ function sums(list){
   return{net,pairs,pay};
 }
 function draw(){
-  const {pairs,pay}=sums(rows),clear=!pay.length,spent=rows.filter(e=>e.kind!=='payback').reduce((t,e)=>t+Math.round(e.amount*100),0);
+  const {pairs,pay}=sums(rows),clear=!pay.length,spent=rows.filter(e=>e.kind!=='payback'&&e.kind!=='personal').reduce((t,e)=>t+Math.round(e.amount*100),0);
   $('total').textContent=!rows.length?'No expenses yet.':(clear?'All settled up. ':'')+inr(spent)+' spent on the trip so far.';
   $('pairs').innerHTML=pairs.map(p=>{const z=clear||!p.n;
     return `<details data-k="${p.key}"${open.has(p.key)?' open':''}><summary class="${z?'zero':''}"><span>${z?`${p.from} and ${p.to}`:`${p.from} owes ${p.to}`}<small>${p.it.length?'Tap to see for what':'Nothing shared yet'}</small></span><b class="num">${z?'Settled':inr(p.n)}</b></summary><ul class="why">${p.it.map(({e,v})=>`<li><span>${esc(e.what)}<small>${e.kind==='payback'?`${esc(e.paidBy)} paid back`:`${esc(e.paidBy)} paid ${inr(Math.round(e.amount*100))}`}${day(e.date)?', '+day(e.date):''}</small></span><span class="num">${v<0?'−':''}${inr(Math.abs(v))}</span></li>`).join('')||'<li>No shared expenses between these two.</li>'}</ul></details>`}).join('');
   $('list').innerHTML=rows.map(e=>{const s=Object.keys(shares(e)),back=e.kind==='payback',each=Object.values(shares(e));
     const how=back?`${esc(e.paidBy)} to ${s.join('')}`:`${esc(e.paidBy)} paid. ${s.length===P.length?'All 3':s.join(' and ')}${e.shares?' (uneven: '+s.map((p,i)=>p+' '+inr(each[i])).join(', ')+')':s.length>1?', '+inr(each[each.length-1])+' each':' only'}`;
-    return `<li><div class="top"><span>${esc(e.what)}</span><span class="num">${inr(Math.round(e.amount*100))}</span></div><div class="sub">${how}${day(e.date)?'. '+day(e.date):''}</div></li>`}).join('');
+    return `<li><div class="top"><span>${esc(e.what)}</span><span class="num">${inr(Math.round(e.amount*100))}</span></div><div class="sub">${how}${day(e.date)?'. '+day(e.date):''}${e.kind==='personal'?'. Personal, not in the trip total':''}</div></li>`}).join('');
   $('none').hidden=rows.length>0;$('settle').hidden=clear;
   $('pay').innerHTML=pay.map(x=>`<li><span>${x.d} pays ${x.c}</span><b class="num">${inr(x.v)}</b></li>`).join('');
 }
